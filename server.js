@@ -73,6 +73,18 @@ app.get('status-200', (req, res) => {
 })
 
 
+
+// 201 dengan request body
+app.post('/status-201', (req, res) => {
+    const { name } = req.body
+
+    res.status(201).json({
+        message: 'data berhasil dibuat',
+        name,
+    })
+})
+
+
 //hidupuin servernyaa  (:
 app.listen(PORT, () => {
     console.log('server berhasil di jalankan')
