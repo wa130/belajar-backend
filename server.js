@@ -64,6 +64,14 @@ app.get('/users/:id', (req, res) => {
     })
 })
 
+// status 200
+app.get('status-200', (req, res) => {
+    res.status(200).json({
+        message: 'request berhasil masuk',
+        status: 200
+    })
+})
+
 
 //hidupuin servernyaa  (:
 app.listen(PORT, () => {
