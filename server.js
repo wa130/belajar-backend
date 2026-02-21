@@ -19,6 +19,17 @@ app.get('/params/:id', (req, res) => {
 })
 
 
+//body
+app.post('/login', (req, res) => {
+    const email = req.body.email
+    const password = req.body.password
+
+    res.json({
+        email,
+        password
+    })
+})
+
 
 //hidupuin servernyaa  (:
 app.listen(PORT, () => {
