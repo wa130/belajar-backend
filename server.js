@@ -47,6 +47,23 @@ app.get('/query', (req, res) => {
     }
 })
 
+//================ [ BELAJAR STATUS CODE ] ====================\\
+
+//dengan params
+app.get('/users/:id', (req, res) => {
+    const id = req.params.id
+
+    if(isNaN(id)) {{
+        return res.status(400).json({
+            error: 'id harus berupa angka'
+        })
+    }}
+
+    res.status(200).json({
+        userId : id
+    })
+})
+
 
 //hidupuin servernyaa  (:
 app.listen(PORT, () => {
