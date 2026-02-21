@@ -30,6 +30,23 @@ app.post('/login', (req, res) => {
     })
 })
 
+//===============================\\
+const data = [
+    { name: 'nasyuwa', umur: 17 }
+]
+
+//query
+app.get('/query', (req, res) => {
+    const name = req.query.name
+
+    const cari = data.find(u => u.name === name)
+    if(cari) {
+        res.json(cari)
+    } else {
+        res.json('maaf data tersebut tidak ada')
+    }
+})
+
 
 //hidupuin servernyaa  (:
 app.listen(PORT, () => {
