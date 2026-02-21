@@ -9,7 +9,18 @@ app.get('/', (req, res) => {
 })
 
 
+//params
+app.get('/params/:id', (req, res) => {
+    const id = req.params.id
 
+    res.json({
+        userID: id,
+    })
+})
+
+
+
+//hidupuin servernyaa  (:
 app.listen(PORT, () => {
     console.log('server berhasil di jalankan')
 })
