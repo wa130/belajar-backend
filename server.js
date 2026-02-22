@@ -1,25 +1,33 @@
-const Database = require('json-db-engine')
 const express = require('express')
 const app = express()
-const db = new Database('./database/data.json')
 const PORT = 3006
 
 app.use(express.json())
 
-app.get('user/:username', (req, res) => {
-    const username = req.params.userename
+const database = [
+    { name: 'nasyuwa', umur: 17 }
+]
 
-    const cari = db.find('name', username)
-    if (cari) {
+app.get('/username/cari', (req, res) => {
+    const username = req.query.username
 
-        return res.status(200).json({
-            message: 'success',
-            username: username
+    const cari = database.find((database) => database.name === username )
+    
+    if (!cari) {
+        
+        return res.status(404).json({
+
+            error: 'username tidak ditemukan'
         })
     }
+
+    res.status(200).json({
+        message: 'success',
+        username: cari
+    })
 })
 
 // hidupin di port 3006
-app.use(PORT, () => {
+app.listen(PORT, () => {
     console.log('server berhasil dijalankan')
 })
