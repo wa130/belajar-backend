@@ -85,6 +85,21 @@ app.post('/status-201', (req, res) => {
 })
 
 
+// 400 -bad request dengan body 
+app.post('/status-400', (req, res) => {
+    const { email } = req.body
+
+    if (!email) {
+        return res.status(400).json({
+            error: "email wajib di isi"
+        })
+    }
+
+    res.status(201).json({
+        message: 'succes'
+    })
+})
+
 //hidupuin servernyaa  (:
 app.listen(PORT, () => {
     console.log('server berhasil di jalankan')
