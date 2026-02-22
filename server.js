@@ -100,6 +100,15 @@ app.post('/status-400', (req, res) => {
     })
 })
 
+
+
+// 404
+app.use((req, res) => {
+    res.status(404).json({
+        error: "endpoint not found"
+    })
+})
+
 //hidupuin servernyaa  (:
 app.listen(PORT, () => {
     console.log('server berhasil di jalankan')
