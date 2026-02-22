@@ -8,7 +8,8 @@ const database = [
     { name: 'nasyuwa', umur: 17 }
 ]
 
-app.get('/username/cari', (req, res) => {
+// mencari username
+app.get('/user/cari', (req, res) => {
     const username = req.query.username
 
     const cari = database.find((database) => database.name === username )
@@ -31,6 +32,13 @@ app.get('/username/cari', (req, res) => {
     res.status(200).json({
         message: 'success',
         username: cari
+    })
+})
+
+// list data
+app.get('/user/list', (req, res) => {
+    res.status(200).json({
+        list_user: database
     })
 })
 
