@@ -12,6 +12,13 @@ app.get('/username/cari', (req, res) => {
     const username = req.query.username
 
     const cari = database.find((database) => database.name === username )
+
+    if (!username) {
+
+        return res.json({
+            message: 'username harus di isi'
+        })
+    }
     
     if (!cari) {
         
