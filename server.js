@@ -66,6 +66,29 @@ app.post('user/add', (req, res) => {
 })
 
 
+// update username
+app.put('/user/edit/:username', (req, res) => {
+    const { username } = req.params
+    const { name } = req.body
+
+    const cari = database.find((u) => u.name === name)
+
+    if (!cari) {
+        return res.json({
+            message: 'username tidak ditemukan'
+        })
+    }
+
+    if (cari) {
+        cari.name = name
+    }
+
+    res.status(201).json({
+        message: 'username berhasil di update',
+        username: cari
+    })
+})
+
 // hidupin di port 3006
 app.listen(PORT, () => {
     console.log('server berhasil dijalankan')
