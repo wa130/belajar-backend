@@ -35,12 +35,36 @@ app.get('/user/cari', (req, res) => {
     })
 })
 
-// list data
+// list user
 app.get('/user/list', (req, res) => {
     res.status(200).json({
         list_user: database
     })
 })
+
+
+// add user
+app.post('user/add', (req, res) => {
+    const name = req.body.namae
+    const umur = req.body.umur
+
+    if (!name && !umur) {
+        return res.json({
+            error: 'username / umur wajib di isii'
+        })
+    }
+
+    database.push({ name: name, umur: umur})
+
+    res.status(201).json({
+        message: 'data berehasil di tambahkan',
+        user: {
+            username: name,
+            umur: umurr
+        }
+    })
+})
+
 
 // hidupin di port 3006
 app.listen(PORT, () => {
